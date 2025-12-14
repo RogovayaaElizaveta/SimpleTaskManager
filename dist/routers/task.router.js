@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const task_controller_1 = require("../controllers/task.controller");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const multer = ("multer");
+const config_1 = require("../configs/config");
+const upload = multer({ dest: config_1.config.uploadPath });
+const router = (0, express_1.Router)();
+router.get("/", auth_middleware_1.authMiddleware, task_controller_1.getTasks);
+router.post("/", auth_middleware_1.authMiddleware, upload.single("file"), task_controller_1.createTask);
+router.put("/:id", auth_middleware_1.authMiddleware, task_controller_1.updateTask);
+router.delete("/:id", auth_middleware_1.authMiddleware, task_controller_1.deleteTask);
+exports.default = router;
